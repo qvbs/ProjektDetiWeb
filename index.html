@@ -10,6 +10,26 @@
     </script>
     <script>
         $(function(){
+            $("#form").submit(function(e){
+                e.preventDefault()
+                let tytulpuste = $("#tytul").val().trim()
+                if(tytulpuste === ""){
+                    $("#errortytul").text("Tytuł nie może zostać pusty")
+                }else{
+                     $("#errortytul").text("")
+                }       
+            })
+            $("#form").submit(function(e){
+                e.preventDefault()
+                let trescpuste = $("#tresc").val().trim()
+                if(trescpuste === ""){
+                    $("#errortresc").text("Tresc nie może zostać pusta")
+                }else{
+                     $("#errortresc").text("")
+                }       
+            })
+
+
             $("#tytul").on("input",function(){
                 let char = $("#tytul").val().length
                 $("#licznik").text(char+"/40")
@@ -38,12 +58,14 @@
             <section class="formularz">
                 
                 <h1>Dodaj Notatkę</h1>
-                <form>
+                <form id="form">
                     <label for="tytul">Tytuł:</label>
                         <input type="text" id="tytul">
+                        <p id="errortytul"></p>
                         <p id="licznik"></p>
                     <label for="tresc">Treść:</label>
-                        <textarea name="tresc" id="tresc" maxlength="40"></textarea>
+                        <textarea name="tresc" id="tresc"></textarea>
+                        <p id="errortresc"></p>
                     <label for="Kategoria">Kategoria:</label>
                     <select name="Kategoria" id="kategoria">
                         <option value="szkoła">Szkoła</option>
