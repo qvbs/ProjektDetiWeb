@@ -10,7 +10,18 @@
     </script>
     <script>
         $(function(){
-            
+            $("#tytul").on("input",function(){
+                let char = $("#tytul").val().length
+                $("#licznik").text(char+"/40")
+
+                if(char > 40){
+                    $("#licznik").css("color","red")
+                    $("#zapisz").prop("disabled",true)
+                }else{
+                    $("#licznik").css("color","black")
+                    $("#zapisz").prop("disabled",false)
+                }
+            })
         });
     </script>
     <style>
@@ -25,10 +36,12 @@
                 <h1 class="Naglowek">Notatnik</h1>
             </header>
             <section class="formularz">
+                
                 <h1>Dodaj Notatkę</h1>
                 <form>
                     <label for="tytul">Tytuł:</label>
                         <input type="text" id="tytul">
+                        <p id="licznik"></p>
                     <label for="tresc">Treść:</label>
                         <textarea name="tresc" id="tresc" maxlength="40"></textarea>
                     <label for="Kategoria">Kategoria:</label>
@@ -37,7 +50,7 @@
                         <option value="dom">Dom</option>
                         <option value="praca">Praca</option>
                     </select>
-                    <button type="submit">Zapisz</button>
+                    <button type="submit" id="zapisz">Zapisz</button>
                 </form>
             </section>
         </div>
