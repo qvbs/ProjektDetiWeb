@@ -82,3 +82,55 @@ body {
     opacity: 0.5;
     font-size: 16px;
 }
+.Notatki{
+    margin: 30px;
+}
+#listaNotatek{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.szkoła{
+    background-color: #c9dcff;
+}
+.dom{
+    background-color: #c9f0ce;
+}
+.praca {
+    background-color: #ffdfbd;
+}
+.kafelek{
+    width: 260px;
+    padding: 20px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.kafelek h3{
+    margin: 10px;
+    font-size: 20px;
+    word-break: break-word;
+}
+.kafelek p{
+    margin: 18px;
+    font-size: 15px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+.kafelek button {
+    padding: 6px 12px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.kafelek .edytuj{
+    background-color: #5836CC;
+    color: white;
+}
+.kafelek .usun {
+    background-color: #e04848;
+    color: white;
+}

@@ -17,17 +17,24 @@
                     $("#errortytul").text("Tytuł nie może zostać pusty")
                 }else{
                      $("#errortytul").text("")
-                }       
-            })
-            $("#form").submit(function(e){
-                e.preventDefault()
+                }           
                 let trescpuste = $("#tresc").val().trim()
                 if(trescpuste === ""){
                     $("#errortresc").text("Tresc nie może zostać pusta")
                 }else{
                      $("#errortresc").text("")
-                }       
-            })
+                }
+                       
+                let kategoria = $("#kategoria").val()  
+                $("#listaNotatek").append(
+                "<div class='kafelek " + kategoria + "'>" +
+                "<h3>" + tytulpuste + "</h3>" +
+                "<p>" + trescpuste + "</p>" +
+                "<button type='button' class='edytuj'>Edytuj</button> " +
+                "<button type='button' class='usun'>Usuń</button>" +
+                "</div>"
+                );
+            });
 
 
             $("#tytul").on("input",function(){
@@ -74,6 +81,12 @@
                     </select>
                     <button type="submit" id="zapisz">Zapisz</button>
                 </form>
+            </section>
+            <section class="Notatki">
+                <h2>Zapisane Notatki:</h2>
+                <div id="listaNotatek">
+
+                </div>
             </section>
         </div>
     </body>
