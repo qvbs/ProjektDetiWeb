@@ -67,10 +67,21 @@
                 }
                 $("#licznik").text(tytul.length + "/40");
                 $("#zapisz").text("Zapisz zmiany");
+            }
+        });
+        $("#szukaj").on("input", function(){
+            let szukane = $("#szukaj").val().toLowerCase();
+            $("#listaNotatek .kafelek").each(function(){
+                let tytul = $(this).find("h3").text().toLowerCase()
+                let tresc = $(this).find("p").text().toLowerCase()
 
-        }
-
-});
+                if(tytul.indexOf(szukane) !== -1 || tresc.indexOf(szukane) !== -1){
+                    $(this).show()
+                }else{
+                    $(this).hide()
+                }
+            });
+        });
 
 
             $("#tytul").on("input",function(){
@@ -85,6 +96,8 @@
                     $("#zapisz").prop("disabled",false)
                 }
             })
+
+
         });
     </script>
     <style>
@@ -117,6 +130,9 @@
                     </select>
                     <button type="submit" id="zapisz">Zapisz</button>
                 </form>
+            </section>
+            <section class="wyszukiwarka">
+            <input type="text" id="szukaj" placeholder="Szukaj notatek...">
             </section>
             <section class="Notatki">
                 <h2>Zapisane Notatki:</h2>

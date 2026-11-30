@@ -134,3 +134,16 @@ body {
     background-color: #e04848;
     color: white;
 }
+.wyszukiwarka{
+    width: 90%;
+    margin: 30px auto;
+}
+
+.wyszukiwarka input{
+     width: 100%;
+     padding: 12px;
+     border: 1px solid #cccccc;
+     border-radius: 6px;
+     font-size: 15px;
+     box-sizing: border-box;
+}
