@@ -10,6 +10,7 @@
     </script>
     <script>
         $(function(){
+            let edytowany = null;
             $("#form").submit(function(e){
                 e.preventDefault()
                 let tytulpuste = $("#tytul").val().trim()
@@ -24,8 +25,13 @@
                 }else{
                      $("#errortresc").text("")
                 }
+
+                if(tytulpuste === "" || trescpuste === ""){
+                    return;
+                }
                        
                 let kategoria = $("#kategoria").val()  
+                if(edytowany === null){
                 $("#listaNotatek").append(
                 "<div class='kafelek " + kategoria + "'>" +
                 "<h3>" + tytulpuste + "</h3>" +
@@ -34,7 +40,37 @@
                 "<button type='button' class='usun'>Usuń</button>" +
                 "</div>"
                 );
+                }else{
+                    edytowany.find("h3").text(tytulpuste);
+                    edytowany.find("p").text(trescpuste);
+                    edytowany.removeClass("szkoła dom praca");
+                    edytowany.addClass(kategoria);
+                    edytowany = null;
+                    $("#zapisz").text("Zapisz");
+                }
             });
+            $("#listaNotatek").click(function(e){
+                if($(e.target).hasClass("edytuj")){
+                edytowany = $(e.target).closest(".kafelek");
+
+                let tytul = edytowany.find("h3").text();
+                let tresc = edytowany.find("p").text();
+
+                $("#tytul").val(tytul);
+                $("#tresc").val(tresc);
+                if(edytowany.hasClass("szkoła")){
+                    $("#kategoria").val("szkoła");
+                }else if(edytowany.hasClass("dom")){
+                    $("#kategoria").val("dom");
+                }else if(edytowany.hasClass("praca")){
+                    $("#kategoria").val("praca");
+                }
+                $("#licznik").text(tytul.length + "/40");
+                $("#zapisz").text("Zapisz zmiany");
+
+        }
+
+});
 
 
             $("#tytul").on("input",function(){
