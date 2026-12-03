@@ -87,7 +87,12 @@
             let wszystkie_notatki = $("#listaNotatek .kafelek").length;
             $("#liczbaNotatek").text("Znaleziono " + Znalezione + " z " +wszystkie_notatki + " notatek")
         });
+        $("#listaNotatek").click(function(e){
+        if($(e.target).is(".kafelek") || $(e.target).is("h3")){
+        $(e.target).closest(".kafelek").find("p").toggle();
+    }
 
+});
 
             $("#tytul").on("input",function(){
                 let char = $("#tytul").val().length
