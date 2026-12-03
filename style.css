@@ -147,3 +147,14 @@ body {
      font-size: 15px;
      box-sizing: border-box;
 }
+
+.wyszukiwarkaKategorii{
+    width: 90%;
+    margin: 20px auto;
+}
+.wyszukiwarkaKategorii select{
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
