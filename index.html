@@ -72,16 +72,20 @@
         $("#szukaj,#filtrKategoria").on("input change", function(){
             let szukane = $("#szukaj").val().toLowerCase();
             let kategoria = $("#filtrKategoria").val()
+            let Znalezione = 0;
             $("#listaNotatek .kafelek").each(function(){
                 let tytul = $(this).find("h3").text().toLowerCase()
                 let tresc = $(this).find("p").text().toLowerCase()
 
                 if((tytul.indexOf(szukane) !== -1 || tresc.indexOf(szukane) !== -1)&& (kategoria == "wszystko" || $(this).hasClass(kategoria))){
                     $(this).show()
+                    Znalezione++
                 }else{
                     $(this).hide()
                 }
             });
+            let wszystkie_notatki = $("#listaNotatek .kafelek").length;
+            $("#liczbaNotatek").text("Znaleziono " + Znalezione + " z " +wszystkie_notatki + " notatek")
         });
 
 
@@ -141,6 +145,9 @@
                     <option value="dom">Dom</option>
                     <option value="praca">Praca</option>
                 </select>
+            </section>
+            <section class="LicznikZnalezionychNotatek">
+                <p id="liczbaNotatek">Znaleziono: ? z ? Notatek</p>
             </section>
             <section class="Notatki">
                 <h2>Zapisane Notatki:</h2>
